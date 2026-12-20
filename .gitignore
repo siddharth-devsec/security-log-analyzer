@@ -1,0 +1,40 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Node.js
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Database backups and local databases
+*.dump
+*.backup
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and generated reports
+logs/
+reports/
+*.log
+
+# Old backup source files
+*_backup.py
+*before_*.py
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

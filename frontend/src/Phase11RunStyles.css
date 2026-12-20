@@ -1,0 +1,170 @@
+/* Phase 11 run-history / telemetry polish */
+      .analysis-run-history-section {
+        width: 100%;
+      }
+
+      .analysis-run-list,
+      .analysis-runs-grid,
+      .analysis-run-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 10px;
+        width: 100%;
+      }
+
+      .analysis-run-card {
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.72);
+        color: inherit;
+        text-align: left;
+        padding: 14px;
+        cursor: pointer;
+        transition: border-color .18s ease, background .18s ease, transform .18s ease;
+      }
+
+      .analysis-run-card:hover {
+        border-color: rgba(96, 165, 250, 0.38);
+        background: rgba(30, 41, 59, 0.82);
+        transform: translateY(-1px);
+      }
+
+      .analysis-run-card.selected {
+        border-color: rgba(96, 165, 250, 0.7);
+        background: rgba(37, 99, 235, 0.12);
+        box-shadow: inset 3px 0 0 #60a5fa;
+      }
+
+      .analysis-run-telemetry-card {
+        overflow: hidden;
+      }
+
+      .analysis-run-telemetry-card .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: thin;
+      }
+
+      .analysis-run-telemetry-card .data-table {
+        width: 100%;
+        min-width: 680px;
+        border-collapse: separate;
+        border-spacing: 0;
+        table-layout: auto;
+      }
+
+      .analysis-run-telemetry-card .data-table th {
+        padding: 11px 14px;
+        background: rgba(15, 23, 42, 0.96);
+        color: #94a3b8;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      }
+
+      .analysis-run-telemetry-card .data-table td {
+        padding: 10px 14px;
+        color: #dbe4f0;
+        font-size: 13px;
+        line-height: 1.35;
+        vertical-align: middle;
+        white-space: nowrap;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      }
+
+      .analysis-run-telemetry-card .data-table tbody tr:hover td {
+        background: rgba(59, 130, 246, 0.055);
+      }
+
+      .analysis-run-events-card .data-table th:first-child,
+      .analysis-run-events-card .data-table td:first-child {
+        min-width: 175px;
+      }
+
+      .analysis-run-events-card .data-table th:nth-child(2),
+      .analysis-run-events-card .data-table td:nth-child(2) {
+        min-width: 175px;
+      }
+
+      .analysis-run-events-card .data-table th:nth-child(3),
+      .analysis-run-events-card .data-table td:nth-child(3) {
+        min-width: 145px;
+      }
+
+      .analysis-run-events-card .data-table th:nth-child(4),
+      .analysis-run-events-card .data-table td:nth-child(4) {
+        min-width: 105px;
+      }
+
+      .analysis-run-events-card .data-table th:nth-child(5),
+      .analysis-run-events-card .data-table td:nth-child(5) {
+        min-width: 220px;
+        max-width: 420px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .analysis-run-detail-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin-top: 12px;
+        padding: 11px 13px;
+        border: 1px solid rgba(96, 165, 250, 0.14);
+        border-radius: 9px;
+        color: #8fa6c4;
+        background: rgba(30, 41, 59, 0.42);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 900px) {
+        .analysis-run-list,
+        .analysis-runs-grid,
+        .analysis-run-cards {
+          grid-template-columns: 1fr;
+        }
+
+        .analysis-run-telemetry-card .data-table {
+          min-width: 620px;
+        }
+      }
+
+      .soc-reports-section { width: 100%; }
+      .report-scope-banner {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 14px 16px; border: 1px solid rgba(96,165,250,.22);
+        border-radius: 10px; background: rgba(15,23,42,.55); margin-bottom: 14px;
+      }
+      .report-scope-banner div { display:flex; flex-direction:column; gap:4px; }
+      .report-scope-banner strong { font-size: 15px; color: #e5eefc; }
+      .report-scope-banner span { font-size: 12px; color: #7f93b2; }
+      .report-stat-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-bottom:14px; }
+      .report-stat { border:1px solid rgba(148,163,184,.12); border-radius:10px; padding:13px; background:rgba(15,23,42,.45); }
+      .report-stat span { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:#7084a4; margin-bottom:6px; }
+      .report-stat strong { font-size:20px; color:#f1f5f9; }
+      .report-content-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+      .report-panel { border:1px solid rgba(148,163,184,.12); border-radius:10px; padding:15px; background:rgba(15,23,42,.35); }
+      .report-panel h3 { margin:0 0 14px; font-size:14px; color:#dce8f8; }
+      .report-bar-row { display:grid; grid-template-columns:78px 1fr 35px; gap:9px; align-items:center; margin:10px 0; font-size:12px; }
+      .report-bar-track { height:7px; border-radius:999px; overflow:hidden; background:rgba(148,163,184,.12); }
+      .report-bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#38bdf8,#6366f1); }
+      .report-ip-row { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid rgba(148,163,184,.08); font-size:12px; }
+      .report-ip-row:last-child { border-bottom:0; }
+      .report-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:14px; }
+      .empty-state { color:#7285a3; font-size:12px; padding:12px 0; }
+      @media (max-width: 900px) { .report-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .report-content-grid { grid-template-columns:1fr; } }
+      @media print {
+        .soc-sidebar, .topbar, .page-actions, .report-actions, .dashboard-footer { display:none !important; }
+        .soc-main { margin-left:0 !important; width:100% !important; }
+        .dashboard-content { padding:20px !important; }
+        .soc-reports-section { break-inside:avoid; }
+        body { background:#fff !important; }
+      }
